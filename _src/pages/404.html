@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- base: стили и ссылки работают на любом вложенном несуществующем адресе -->
-  <base href="{{base}}">
+  <script>document.write('<base href="' + (/.github.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] : '') + '{{base}}">');</script>
   <title>[[Бет табылмады|Страница не найдена|Page not found]] — Shañyraq</title>
   <meta name="description" content="[[Мұндай бет жоқ. Каталогқа өтіңіз немесе тауарды іздеңіз.|Такой страницы нет. Перейдите в каталог или найдите товар через поиск.|This page doesn't exist. Go to the catalogue or search for a product.]]">
   <meta name="robots" content="noindex, follow">
