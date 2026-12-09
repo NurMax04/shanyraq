@@ -1,0 +1,61 @@
+  <a class="skip-link" href="#main">[[Негізгі мазмұнға өту|Перейти к содержимому|Skip to content]]</a>
+
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <p class="topbar__text">[[Алматы мен Астанада 300&nbsp;000&nbsp;₸-ден бастап жеткізу тегін, құрастыру — келген күні|Доставка по Алматы и Астане бесплатно от 300&nbsp;000&nbsp;₸, сборка — в день доставки|Free delivery in Almaty and Astana from 300,000&nbsp;₸, assembled on the day]]</p>
+      <a class="topbar__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+    </div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="header__bar container">
+      <button class="header__burger icon-button" type="button" data-nav-open aria-controls="site-nav" aria-expanded="false" aria-label="[[Мәзірді ашу|Открыть меню|Open menu]]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+
+      <a class="header__logo logo" href="index.html" aria-label="Shañyraq — [[басты бет|главная|home]]">
+        <!--#include logo-->
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="[[Негізгі мәзір|Основное меню|Main menu]]" data-nav>
+        <div class="nav__head">
+          <span class="logo"><!--#include logo--></span>
+          <button class="icon-button" type="button" data-nav-close aria-label="[[Мәзірді жабу|Закрыть меню|Close menu]]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html"{{cur:catalog.html}}>[[Каталог|Каталог|Catalogue]]</a></li>
+          <li><a class="nav__link" href="catalog.html?category=sofas">[[Дивандар|Диваны|Sofas]]</a></li>
+          <li><a class="nav__link" href="catalog.html?category=armchairs">[[Креслолар|Кресла|Armchairs]]</a></li>
+          <li><a class="nav__link" href="catalog.html?category=tables">[[Үстелдер|Столы|Tables]]</a></li>
+          <li><a class="nav__link" href="catalog.html?category=beds">[[Төсектер|Кровати|Beds]]</a></li>
+          <li><a class="nav__link" href="catalog.html?sale=1">[[Жеңілдіктер|Скидки|Sale]]</a></li>
+        </ul>
+        <div class="nav__foot">
+          <form class="search" role="search" action="catalog.html">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="search__input" type="search" name="q" placeholder="[[Іздеу|Поиск|Search]]" aria-label="[[Тауар іздеу|Поиск товаров|Search products]]">
+          </form>
+          {{switch:PAGE:nav}}
+          <a class="nav__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <form class="search" role="search" action="catalog.html">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search__input" type="search" name="q" placeholder="[[Диван, кресло, үстел|Диван, кресло, стол|Sofa, armchair, table]]" aria-label="[[Тауар іздеу|Поиск товаров|Search products]]">
+        </form>
+        {{switch:PAGE:header}}
+        <a class="header__account icon-button" href="account.html" aria-label="[[Жеке кабинет|Личный кабинет|My account]]"{{cur:account.html}}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+        </a>
+        <a class="header__cart icon-button" href="cart.html" aria-label="[[Себет|Корзина|Cart]]"{{cur:cart.html}}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="header__count" data-cart-count aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" data-nav-overlay></div>

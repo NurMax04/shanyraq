@@ -1,0 +1,56 @@
+.footer {
+  margin-top: var(--sp-8);
+  background: var(--c-ink);
+  color: #c9ced1;
+  font-size: var(--fs-sm);
+}
+.footer a { text-decoration: none; }
+.footer a:hover { color: #fff; text-decoration: underline; }
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: var(--sp-6);
+  padding-block: var(--sp-8) var(--sp-7);
+}
+
+.footer__brand .logo { color: #fff; }
+.footer__brand .logo__mark { color: #8fa0ee; }
+.footer__about { margin-top: var(--sp-4); max-width: 34ch; }
+
+.footer__title {
+  margin-bottom: var(--sp-4);
+  font-family: var(--f-body);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: #fff;
+}
+.footer__list { display: grid; gap: var(--sp-2); }
+
+.footer__contacts { display: grid; gap: var(--sp-2); }
+.footer__phone { font-size: var(--fs-md); font-weight: 600; color: #fff; }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-block: var(--sp-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #8d959a;
+}
+.footer__pay { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.footer__pay-item {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 900px) {
+  .footer__top { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .footer__top { grid-template-columns: 1fr; }
+}

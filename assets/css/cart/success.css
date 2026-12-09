@@ -1,0 +1,19 @@
+.success {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+  max-width: 680px;
+  padding: var(--sp-7) 0 var(--sp-8);
+}
+.success__icon { width: 64px; height: 64px; color: var(--c-success); }
+.success__icon circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: success-draw 0.7s var(--ease) forwards; }
+.success__icon path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: success-draw 0.4s var(--ease) 0.5s forwards; }
+@keyframes success-draw { to { stroke-dashoffset: 0; } }
+
+.success__title { font-size: var(--fs-2xl); }
+.success__number { font-size: var(--fs-md); }
+.success__number strong { font-family: var(--f-display); font-weight: 500; }
+.success__text { color: var(--c-ink-soft); max-width: 56ch; }
+.success__next { display: grid; gap: var(--sp-2); padding: var(--sp-5); background: var(--c-felt); width: 100%; }
+.success__next ol { padding-left: 1.2em; display: grid; gap: 4px; }
+.success__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-2); }

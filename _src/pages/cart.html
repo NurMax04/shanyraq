@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[Себет және тапсырысты рәсімдеу|Корзина и оформление заказа|Cart and checkout]] — Shañyraq</title>
+  <meta name="description" content="[[Shañyraq себеті: тауарлар, құрастыру, жеткізу және төлем.|Корзина Shañyraq: товары, сборка, доставка и оплата.|Shañyraq cart: items, assembly, delivery and payment.]]">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{url:cart.html}}">
+  {{hreflang:cart.html}}
+<!--#include head-common-->
+  <meta property="og:locale" content="{{locale}}">
+
+  <link rel="stylesheet" href="{{A}}assets/css/cart/layout.css">
+  <link rel="stylesheet" href="{{A}}assets/css/cart/steps.css">
+  <link rel="stylesheet" href="{{A}}assets/css/cart/cart-list.css">
+  <link rel="stylesheet" href="{{A}}assets/css/cart/checkout.css">
+  <link rel="stylesheet" href="{{A}}assets/css/cart/summary.css">
+  <link rel="stylesheet" href="{{A}}assets/css/cart/success.css">
+</head>
+<body>
+<!--#include header-->
+
+  <main id="main" class="cart-page" data-cart-page>
+    <div class="container">
+      <div class="cart-page__head">
+        <h1 class="cart-page__title">[[Себет|Корзина|Cart]] <span class="visually-hidden" data-cart-heading-count></span></h1>
+        <nav class="steps" aria-label="[[Рәсімдеу қадамдары|Шаги оформления|Checkout steps]]">
+          <ol class="steps__list">
+            <li class="steps__item is-current" data-step-indicator aria-current="step"><span class="steps__num">1</span><span class="steps__label">[[Себет|Корзина|Cart]]</span></li>
+            <li class="steps__item" data-step-indicator><span class="steps__num">2</span><span class="steps__label">[[Жеткізу мен төлем|Доставка и оплата|Delivery and payment]]</span></li>
+            <li class="steps__item" data-step-indicator><span class="steps__num">3</span><span class="steps__label">[[Дайын|Готово|Done]]</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="cart-layout">
+        <div>
+          <!-- Шаг 1: корзина -->
+          <section data-step-panel="cart" aria-labelledby="cart-step-title">
+            <h2 class="visually-hidden" id="cart-step-title" tabindex="-1" data-step-focus>[[Себеттегі тауарлар|Товары в корзине|Items in your cart]]</h2>
+            <div class="cart-empty" data-cart-empty hidden>
+              <svg class="cart-empty__icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 30h40v10H8zM12 30V20a4 4 0 014-4h24a4 4 0 014 4v10M12 40v5M44 40v5"/></svg>
+              <p class="cart-empty__title">[[Себет әзірге бос|В корзине пока пусто|Your cart is empty]]</p>
+              <p class="cart-empty__text">[[Каталогтан диван, кресло немесе үстел таңдаңыз. Таңдағаныңыз осы жерде сақталады.|Выберите диван, кресло или стол в каталоге — они сохранятся здесь.|Pick a sofa, armchair or table in the catalogue and it will be saved here.]]</p>
+              <a class="button button--primary" href="catalog.html">[[Каталогқа өту|Перейти в каталог|Go to the catalogue]]</a>
+            </div>
+            <ul class="cart-list" data-cart-list data-cart-filled></ul>
+            <p class="cart-note" data-cart-filled>[[Себет осы құрылғыда сақталады. Бағалар мен қоймадағы қалдық рәсімдеу кезінде тексеріледі.|Корзина хранится на этом устройстве. Цены и наличие проверим при оформлении.|Your cart is saved on this device. Prices and stock are confirmed at checkout.]]</p>
+          </section>
+
+          <!-- Шаг 2: оформление -->
+          <section data-step-panel="checkout" aria-labelledby="checkout-title" hidden>
+            <form class="checkout" id="checkout-form" data-checkout-form novalidate>
+              <button class="checkout__back" type="button" data-go-cart><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>[[Себетке оралу|Вернуться в корзину|Back to cart]]</button>
+              <h2 class="visually-hidden" id="checkout-title" tabindex="-1" data-step-focus>[[Тапсырысты рәсімдеу|Оформление заказа|Checkout]]</h2>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">1/3</span> [[Байланыс|Контакты|Contact details]]</legend>
+                <div class="checkout__grid">
+                  <label class="field checkout__full">
+                    <span class="field__label">[[Аты-жөні|Имя и фамилия|Full name]]</span>
+                    <input class="field__input" name="name" autocomplete="name" required>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">[[Телефон|Телефон|Phone]]</span>
+                    <input class="field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 7XX XXX XX XX" data-phone required>
+                    <span class="field__hint">[[Жеткізер алдында курьер қоңырау шалады|Курьер позвонит перед доставкой|The driver will call before delivery]]</span>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">E-mail <span class="field__optional">[[(міндетті емес)|(необязательно)|(optional)]]</span></span>
+                    <input class="field__input" name="email" type="email" autocomplete="email" placeholder="name@mail.kz">
+                    <span class="field__hint">[[Тапсырыс туралы хат жібереміз|Пришлём письмо о заказе|We'll e-mail your order details]]</span>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">2/3</span> [[Жеткізу|Доставка|Delivery]]</legend>
+                <div class="checkout__options">
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="method" value="courier" checked>
+                    <span class="radio-card__title">[[Үйге жеткізу|Доставка домой|Home delivery]]</span>
+                    <span class="radio-card__text">[[Таңдаған күні, 2 сағаттық аралықта|В выбранный день, в 2-часовой интервал|On your chosen day, in a 2-hour window]]</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="method" value="pickup">
+                    <span class="radio-card__title">[[Шоурумнан алу|Самовывоз из шоурума|Collect from the showroom]]</span>
+                    <span class="radio-card__price">[[Тегін|Бесплатно|Free]]</span>
+                    <span class="radio-card__text">[[Алматы, Төле би көшесі, 101|Алматы, ул. Толе би, 101|101 Tole Bi St, Almaty]]</span>
+                  </label>
+                </div>
+
+                <div class="checkout__address" data-address>
+                  <div class="checkout__grid">
+                    <label class="field">
+                      <span class="field__label">[[Қала|Город|City]]</span>
+                      <select class="field__select" name="city" autocomplete="address-level2">
+                        <option value="almaty">[[Алматы|Алматы|Almaty]]</option>
+                        <option value="astana">[[Астана|Астана|Astana]]</option>
+                        <option value="other">[[Басқа қала (көлік компаниясы)|Другой город (транспортная компания)|Another city (freight carrier)]]</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">[[Көше, үй, пәтер|Улица, дом, квартира|Street, building, flat]]</span>
+                      <input class="field__input" name="address" autocomplete="street-address" placeholder="[[Абай даңғылы, 150, 42|пр. Абая, 150, кв. 42|150 Abai Ave, flat 42]]">
+                      <span class="field__error" role="alert"></span>
+                    </label>
+                  </div>
+                  <div class="checkout__grid checkout__grid--3">
+                    <label class="checkbox checkout__full">
+                      <input class="checkbox__input" type="checkbox" name="lift" checked>
+                      <span>[[Қабатқа көтеру керек|Нужен подъём на этаж|Carry it up to my floor]]</span>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">[[Қабат|Этаж|Floor]]</span>
+                      <input class="field__input" name="floor" type="number" inputmode="numeric" min="1" max="60" placeholder="7">
+                    </label>
+                    <label class="checkbox" style="align-self: end; min-height: 50px; align-items: center;">
+                      <input class="checkbox__input" type="checkbox" name="elevator" checked>
+                      <span>[[Жүк лифті бар|Есть грузовой лифт|Service lift]]</span>
+                    </label>
+                  </div>
+                  <p class="checkout__lift">[[Көтеру құны:|Стоимость подъёма:|Carrying cost:]] <strong data-lift-price>3&nbsp;000&nbsp;₸</strong>. [[Лифтпен — 3 000 ₸, лифтсіз — әр қабатқа 1 500 ₸.|На лифте — 3 000 ₸, без лифта — 1 500 ₸ за этаж.|By lift 3,000 ₸; without one 1,500 ₸ per floor.]]</p>
+                  <div class="checkout__grid">
+                    <label class="field">
+                      <span class="field__label">[[Жеткізу күні|Дата доставки|Delivery date]]</span>
+                      <select class="field__select" name="date"></select>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">[[Уақыты|Время|Time]]</span>
+                      <select class="field__select" name="time">
+                        <option>10:00–12:00</option>
+                        <option>12:00–14:00</option>
+                        <option>14:00–16:00</option>
+                        <option>16:00–18:00</option>
+                        <option>18:00–20:00</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="field__label">[[Курьерге түсініктеме|Комментарий для курьера|Note for the driver]] <span class="field__optional">[[(міндетті емес)|(необязательно)|(optional)]]</span></span>
+                    <textarea class="field__textarea" name="comment" rows="3" placeholder="[[Мысалы: домофон коды, кіреберіс|Например: код домофона, подъезд|For example: entry code, entrance]]"></textarea>
+                  </label>
+                </div>
+                <div class="checkout__pickup" data-pickup hidden>
+                  <strong>[[Шоурум, Төле би көшесі, 101|Шоурум, ул. Толе би, 101|Showroom, 101 Tole Bi St]]</strong>
+                  [[Күн сайын 10:00–20:00. Тапсырыс дайын болғанда SMS жібереміз, ол 7 күн сақталады. Үлкен жиһазға көлік алдын ала дайындаңыз.|Ежедневно 10:00–20:00. Пришлём SMS, когда заказ будет готов, храним 7 дней. Для крупной мебели заранее найдите грузовой транспорт.|Daily 10:00–20:00. We'll text you when it's ready and hold it for 7 days. Arrange a van in advance for large pieces.]]
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">3/3</span> [[Төлем|Оплата|Payment]]</legend>
+                <div class="checkout__options">
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="kaspi" checked>
+                    <span class="radio-card__title">Kaspi.kz</span>
+                    <span class="radio-card__text">[[Телефонға шот келеді|Счёт придёт на телефон|An invoice is sent to your phone]]</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="installment">
+                    <span class="radio-card__title">[[Бөліп төлеу 0-0-12|Рассрочка 0-0-12|0-0-12 instalments]]</span>
+                    <span class="radio-card__text">[[Kaspi арқылы, 12 ай үстемесіз|Через Kaspi, 12 месяцев без переплаты|Via Kaspi, 12 months at no extra cost]]</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="card">
+                    <span class="radio-card__title">[[Картамен онлайн|Картой онлайн|Card online]]</span>
+                    <span class="radio-card__text">Visa, Mastercard</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="cash">
+                    <span class="radio-card__title">[[Алған кезде|При получении|On delivery]]</span>
+                    <span class="radio-card__text">[[Қолма-қол немесе картамен|Наличными или картой|Cash or card]]</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="checkout__consent">
+                <label class="checkbox">
+                  <input class="checkbox__input" type="checkbox" name="consent">
+                  <span>[[Жеке деректерді өңдеуге және сату шарттарына келісемін|Согласен на обработку персональных данных и с условиями продажи|I agree to the processing of my personal data and the terms of sale]]</span>
+                </label>
+                <span class="field__error" role="alert"></span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Шаг 3: готово -->
+          <section class="success" data-step-panel="done" aria-labelledby="success-title" hidden>
+            <svg class="success__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M21 33l8 8 15-17"/></svg>
+            <h2 class="success__title" id="success-title" tabindex="-1" data-step-focus>[[Тапсырыс қабылданды|Заказ принят|Order received]]</h2>
+            <p class="success__number">[[Тапсырыс нөмірі:|Номер заказа:|Order number:]] <strong data-order-number>SHN-000000</strong></p>
+            <p class="success__text">[[Менеджер 30 минут ішінде қоңырау шалып, жеткізу уақытын растайды. Тапсырыстың барысын жеке кабинетте бақылай аласыз.|Менеджер позвонит в течение 30 минут и подтвердит время доставки. Следить за заказом можно в личном кабинете.|A manager will call within 30 minutes to confirm the delivery slot. You can follow your order in your account.]]</p>
+            <div class="success__next">
+              <strong>[[Әрі қарай не болады|Что дальше|What happens next]]</strong>
+              <ol>
+                <li>[[Менеджер тапсырысты растайды|Менеджер подтверждает заказ|A manager confirms the order]]</li>
+                <li>[[Шеберхана жиһазды дайындайды және тексереді|Мастерская готовит и проверяет мебель|The workshop prepares and checks your furniture]]</li>
+                <li>[[Курьер жеткізер алдында қоңырау шалады|Курьер звонит перед доставкой|The driver calls before arriving]]</li>
+                <li>[[Шебер құрастырып, қаптаманы әкетеді|Мастер собирает и забирает упаковку|The fitter assembles it and takes the packaging away]]</li>
+              </ol>
+            </div>
+            <div class="success__actions">
+              <a class="button button--primary" href="account.html#orders" data-order-link>[[Тапсырысты бақылау|Отследить заказ|Track the order]]</a>
+              <a class="button button--outline" href="catalog.html">[[Каталогқа оралу|Вернуться в каталог|Back to the catalogue]]</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Итоги -->
+        <aside class="cart-layout__aside" data-cart-aside data-cart-filled aria-label="[[Тапсырыс қорытындысы|Итоги заказа|Order summary]]">
+          <div class="summary" data-summary>
+            <h2 class="summary__title">[[Сіздің тапсырысыңыз|Ваш заказ|Your order]]</h2>
+            <ul class="summary__items" data-summary-items hidden></ul>
+            <dl class="summary__rows">
+              <div class="summary__row" data-sum="goods"><dt>[[Тауарлар|Товары|Items]] (<span data-sum-count>0</span>)</dt><dd class="price">0&nbsp;₸</dd></div>
+              <div class="summary__row summary__row--save" data-sum="save" hidden><dt>[[Жеңілдік|Скидка|Discount]]</dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="assembly" hidden><dt>[[Құрастыру|Сборка|Assembly]]</dt><dd class="price"></dd></div>
+              <div class="summary__row summary__row--discount" data-sum="discount" hidden><dt>[[Промокод|Промокод|Promo code]] <span data-sum-code></span></dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="delivery"><dt>[[Жеткізу|Доставка|Delivery]]</dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="lift" hidden><dt>[[Қабатқа көтеру|Подъём на этаж|Carrying up]]</dt><dd class="price"></dd></div>
+            </dl>
+            <div class="summary__total"><span>[[Барлығы|Итого|Total]]</span><span class="summary__total-value price" data-sum-total>0&nbsp;₸</span></div>
+
+            <div class="summary__free" data-free>
+              <span data-free-text></span>
+              <div class="summary__bar"><div class="summary__bar-fill"></div></div>
+            </div>
+
+            <div data-summary-step="cart">
+              <details class="promo" data-promo>
+                <summary class="promo__summary">[[Промокодым бар|У меня есть промокод|I have a promo code]]</summary>
+                <form class="promo__row" data-promo-form>
+                  <label class="visually-hidden" for="promo-code">[[Промокод|Промокод|Promo code]]</label>
+                  <input class="field__input" id="promo-code" name="promo" autocomplete="off" placeholder="SHANYRAQ10">
+                  <button class="button button--outline button--sm" type="submit">[[Қолдану|Применить|Apply]]</button>
+                </form>
+                <p class="promo__hint">[[Демо үшін: SHANYRAQ10 — −10%|Для демо: SHANYRAQ10 — −10%|Demo code: SHANYRAQ10 for −10%]]</p>
+              </details>
+              <div class="promo__applied" data-promo-applied hidden>
+                <span data-promo-code></span>
+                <button class="promo__remove" type="button" data-promo-remove>[[Алып тастау|Убрать|Remove]]</button>
+              </div>
+              <button class="button button--primary button--block button--lg summary__action" type="button" data-go-checkout>[[Рәсімдеуге өту|Перейти к оформлению|Go to checkout]]</button>
+            </div>
+
+            <div data-summary-step="checkout" hidden>
+              <button class="button button--primary button--block button--lg summary__action" type="submit" form="checkout-form" data-submit-order>[[Тапсырысты растау|Подтвердить заказ|Confirm order]]</button>
+              <p class="summary__note">[[Төлем тапсырысты растағаннан кейін ғана алынады|Оплата списывается только после подтверждения заказа|Payment is taken only after the order is confirmed]]</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+<!--#include footer-->
+
+<!--#include scripts-common-->
+  <script src="{{A}}assets/js/common/account-store.js" defer></script>
+  <script src="{{A}}assets/js/cart/cart-list.js" defer></script>
+  <script src="{{A}}assets/js/cart/summary.js" defer></script>
+  <script src="{{A}}assets/js/cart/checkout.js" defer></script>
+</body>
+</html>

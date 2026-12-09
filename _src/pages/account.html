@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[Жеке кабинет: тапсырыстар мен бақылау|Личный кабинет: заказы и отслеживание|My account: orders and tracking]] — Shañyraq</title>
+  <meta name="description" content="[[Тапсырыстарыңызды, олардың барысын және жеке деректеріңізді басқарыңыз.|Ваши заказы, их статус и личные данные.|Your orders, their progress and your personal details.]]">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{url:account.html}}">
+  {{hreflang:account.html}}
+<!--#include head-common-->
+  <meta property="og:locale" content="{{locale}}">
+
+  <link rel="stylesheet" href="{{A}}assets/css/account/layout.css">
+  <link rel="stylesheet" href="{{A}}assets/css/account/orders.css">
+  <link rel="stylesheet" href="{{A}}assets/css/account/timeline.css">
+  <link rel="stylesheet" href="{{A}}assets/css/account/track.css">
+  <link rel="stylesheet" href="{{A}}assets/css/account/profile.css">
+</head>
+<body>
+<!--#include header-->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="[[Навигациялық жол|Хлебные крошки|Breadcrumbs]]">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">[[Басты бет|Главная|Home]]</a></li>
+          <li class="breadcrumbs__item"><span aria-current="page">[[Жеке кабинет|Личный кабинет|My account]]</span></li>
+        </ol>
+      </nav>
+
+      <div class="account">
+        <div class="account__head">
+          <h1 class="account__title">[[Жеке кабинет|Личный кабинет|My account]]</h1>
+          <p class="account__hello">[[Сәлем,|Здравствуйте,|Hello,]] <span data-hello-name>Айгерім</span></p>
+        </div>
+
+        <nav class="account-nav" aria-label="[[Кабинет бөлімдері|Разделы кабинета|Account sections]]">
+          <ul class="account-nav__list" role="tablist">
+            <li role="presentation"><a class="account-nav__link" href="#orders" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true" data-tab="orders">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h12l-1 11H5zM7.5 6V5a2.5 2.5 0 015 0v1"/></svg>[[Менің тапсырыстарым|Мои заказы|My orders]]</a></li>
+            <li role="presentation"><a class="account-nav__link" href="#track" role="tab" id="tab-track" aria-controls="panel-track" aria-selected="false" tabindex="-1" data-tab="track">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 5h10v8h-10zM11.5 8h3.5l3 3v2h-6.5z"/><circle cx="5" cy="14.5" r="1.5"/><circle cx="15" cy="14.5" r="1.5"/></svg>[[Тапсырысты бақылау|Отследить заказ|Track an order]]</a></li>
+            <li role="presentation"><a class="account-nav__link" href="#profile" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="false" tabindex="-1" data-tab="profile">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 18c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/></svg>[[Жеке деректер|Личные данные|Personal details]]</a></li>
+          </ul>
+          <button class="account-nav__logout" type="button" data-logout>[[Шығу|Выйти|Sign out]]</button>
+        </nav>
+
+        <div>
+          <!-- Мои заказы -->
+          <section class="account__panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="-1" data-panel="orders">
+            <h2 class="account__panel-title">[[Менің тапсырыстарым|Мои заказы|My orders]]</h2>
+            <div class="orders" data-orders>
+              <noscript><p>[[Тапсырыстар тізімін көру үшін JavaScript қосыңыз.|Чтобы увидеть заказы, включите JavaScript.|Enable JavaScript to see your orders.]]</p></noscript>
+            </div>
+            <span hidden data-empty-cta>[[Каталогқа өту|Перейти в каталог|Go to the catalogue]]</span>
+          </section>
+
+          <!-- Отследить заказ -->
+          <section class="account__panel" id="panel-track" role="tabpanel" aria-labelledby="tab-track" tabindex="-1" data-panel="track" hidden>
+            <h2 class="account__panel-title">[[Тапсырысты бақылау|Отследить заказ|Track an order]]</h2>
+            <form class="track-form" data-track-form novalidate>
+              <p class="track-form__text">[[Тапсырыс нөмірі SMS пен хатта көрсетілген. Кіру қажет емес.|Номер заказа есть в SMS и письме. Входить не нужно.|Your order number is in the text and e-mail we sent. No sign-in needed.]] [[Демо:|Демо:|Demo:]] <strong>SHN-104821</strong>, <strong>+7 701 234 56 78</strong></p>
+              <label class="field">
+                <span class="field__label">[[Тапсырыс нөмірі|Номер заказа|Order number]]</span>
+                <input class="field__input" name="number" autocomplete="off" placeholder="SHN-104821">
+                <span class="field__error" role="alert"></span>
+              </label>
+              <label class="field">
+                <span class="field__label">[[Тапсырыстағы телефон|Телефон из заказа|Phone used for the order]]</span>
+                <input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7XX XXX XX XX" data-phone>
+                <span class="field__error" role="alert"></span>
+              </label>
+              <button class="button button--dark" type="submit">[[Табу|Найти|Find]]</button>
+            </form>
+            <div class="track-result" data-track-result aria-live="polite"></div>
+          </section>
+
+          <!-- Личные данные -->
+          <section class="account__panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="-1" data-panel="profile" hidden>
+            <h2 class="account__panel-title">[[Жеке деректер|Личные данные|Personal details]]</h2>
+            <form class="profile-form" data-profile-form novalidate>
+              <fieldset>
+                <legend class="profile-form__legend">[[Байланыс|Контакты|Contact details]]</legend>
+                <div class="profile-form__grid">
+                  <label class="field profile-form__full">
+                    <span class="field__label">[[Аты-жөні|Имя и фамилия|Full name]]</span>
+                    <input class="field__input" name="name" autocomplete="name">
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">[[Телефон|Телефон|Phone]]</span>
+                    <input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-phone>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">E-mail</span>
+                    <input class="field__input" name="email" type="email" autocomplete="email">
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="profile-form__legend">[[Жеткізу мекенжайы|Адрес доставки|Delivery address]]</legend>
+                <div class="profile-form__grid">
+                  <label class="field">
+                    <span class="field__label">[[Қала|Город|City]]</span>
+                    <select class="field__select" name="city" autocomplete="address-level2">
+                      <option value="almaty">[[Алматы|Алматы|Almaty]]</option>
+                      <option value="astana">[[Астана|Астана|Astana]]</option>
+                      <option value="other">[[Басқа қала|Другой город|Another city]]</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">[[Көше, үй, пәтер|Улица, дом, квартира|Street, building, flat]]</span>
+                    <input class="field__input" name="address" autocomplete="street-address">
+                  </label>
+                  <label class="field">
+                    <span class="field__label">[[Қабат|Этаж|Floor]]</span>
+                    <input class="field__input" name="floor" type="number" inputmode="numeric" min="1" max="60">
+                  </label>
+                  <label class="checkbox" style="align-self: end; min-height: 50px; align-items: center;">
+                    <input class="checkbox__input" type="checkbox" name="elevator">
+                    <span>[[Жүк лифті бар|Есть грузовой лифт|Service lift]]</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="profile-form__actions">
+                <button class="button button--primary" type="submit">[[Сақтау|Сохранить|Save]]</button>
+                <span class="profile-form__saved" data-profile-saved role="status" hidden>
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>[[Сақталды|Сохранено|Saved]]
+                </span>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<!--#include footer-->
+
+<!--#include scripts-common-->
+  <script src="{{A}}assets/js/common/account-store.js" defer></script>
+  <script src="{{A}}assets/js/account/timeline.js" defer></script>
+  <script src="{{A}}assets/js/account/tabs.js" defer></script>
+  <script src="{{A}}assets/js/account/orders.js" defer></script>
+  <script src="{{A}}assets/js/account/track.js" defer></script>
+  <script src="{{A}}assets/js/account/profile.js" defer></script>
+</body>
+</html>

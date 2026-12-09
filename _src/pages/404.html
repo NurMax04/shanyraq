@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- base: стили и ссылки работают на любом вложенном несуществующем адресе -->
+  <base href="{{base}}">
+  <title>[[Бет табылмады|Страница не найдена|Page not found]] — Shañyraq</title>
+  <meta name="description" content="[[Мұндай бет жоқ. Каталогқа өтіңіз немесе тауарды іздеңіз.|Такой страницы нет. Перейдите в каталог или найдите товар через поиск.|This page doesn't exist. Go to the catalogue or search for a product.]]">
+  <meta name="robots" content="noindex, follow">
+<!--#include head-common-->
+  <meta property="og:locale" content="{{locale}}">
+  <link rel="stylesheet" href="{{A}}assets/css/404/not-found.css">
+</head>
+<body>
+<!--#include header-->
+
+  <main id="main">
+    <div class="container not-found">
+      <div>
+        <p class="not-found__code">[[Қате 404|Ошибка 404|Error 404]]</p>
+        <h1 class="not-found__title">[[Бұл бөлмеде ештеңе жоқ|В этой комнате пусто|This room is empty]]</h1>
+        <p class="not-found__text">[[Сілтеме ескірген немесе мекенжайда қате бар. Тауарды іздеп көріңіз немесе каталогқа өтіңіз.|Ссылка устарела или в адресе ошибка. Найдите товар через поиск или откройте каталог.|The link is out of date or the address has a typo. Search for a product or open the catalogue.]]</p>
+        <form class="search not-found__search" role="search" action="catalog.html">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search__input" type="search" name="q" placeholder="[[Диван, кресло, үстел|Диван, кресло, стол|Sofa, armchair, table]]" aria-label="[[Тауар іздеу|Поиск товаров|Search products]]">
+        </form>
+        <div class="not-found__links">
+          <a class="button button--primary" href="catalog.html">[[Каталогты ашу|Открыть каталог|Open the catalogue]]</a>
+          <a class="button button--outline" href="index.html">[[Басты бетке|На главную|Go home]]</a>
+        </div>
+      </div>
+      <div class="not-found__drawing" aria-hidden="true">
+        <svg viewBox="0 0 480 300" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M40 250H440" stroke-dasharray="5 5"/>
+          <path d="M60 250V40H420V250"/>
+          <rect x="300" y="70" width="80" height="110" stroke-dasharray="6 6"/>
+          <path d="M120 250v-12M200 250v-12M110 238h100M110 238v-46h100v46M118 192v-50h84v50" stroke-dasharray="6 6"/>
+          <path d="M60 272h360M60 266v12M420 266v12"/>
+          <text x="240" y="292" fill="currentColor" stroke="none" font-size="13" text-anchor="middle" font-family="Onest, sans-serif">404 [[см|см|cm]]</text>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+<!--#include footer-->
+
+<!--#include scripts-common-->
+</body>
+</html>

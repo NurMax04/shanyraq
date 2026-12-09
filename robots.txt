@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /cart.html
+Disallow: /account.html
+Disallow: /ru/cart.html
+Disallow: /ru/account.html
+Disallow: /en/cart.html
+Disallow: /en/account.html
+Disallow: /courier.html
+Disallow: /ru/courier.html
+Disallow: /en/courier.html
+Disallow: /_src/
+Disallow: /*?*sort=
+
+Sitemap: https://example.kz/sitemap.xml

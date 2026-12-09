@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет: заказы и отслеживание — Shañyraq</title>
+  <meta name="description" content="Ваши заказы, их статус и личные данные.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.kz/ru/account.html">
+  <link rel="alternate" hreflang="kk" href="https://example.kz/account.html">
+  <link rel="alternate" hreflang="ru" href="https://example.kz/ru/account.html">
+  <link rel="alternate" hreflang="en" href="https://example.kz/en/account.html">
+  <link rel="alternate" hreflang="x-default" href="https://example.kz/account.html">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Производительность -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@400;500&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="../assets/css/common/variables.css">
+  <link rel="stylesheet" href="../assets/css/common/reset.css">
+  <link rel="stylesheet" href="../assets/css/common/base.css">
+  <link rel="stylesheet" href="../assets/css/common/button.css">
+  <link rel="stylesheet" href="../assets/css/common/header.css">
+  <link rel="stylesheet" href="../assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="../assets/css/common/footer.css">
+  <link rel="stylesheet" href="../assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="../assets/css/common/form.css">
+  <link rel="stylesheet" href="../assets/css/common/product-card.css">
+  <link rel="stylesheet" href="../assets/css/common/toast.css">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="stylesheet" href="../assets/css/account/layout.css">
+  <link rel="stylesheet" href="../assets/css/account/orders.css">
+  <link rel="stylesheet" href="../assets/css/account/timeline.css">
+  <link rel="stylesheet" href="../assets/css/account/track.css">
+  <link rel="stylesheet" href="../assets/css/account/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <p class="topbar__text">Доставка по Алматы и Астане бесплатно от 300&nbsp;000&nbsp;₸, сборка — в день доставки</p>
+      <a class="topbar__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+    </div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="header__bar container">
+      <button class="header__burger icon-button" type="button" data-nav-open aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+
+      <a class="header__logo logo" href="index.html" aria-label="Shañyraq — главная">
+        <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основное меню" data-nav>
+        <div class="nav__head">
+          <span class="logo"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span></span>
+          <button class="icon-button" type="button" data-nav-close aria-label="Закрыть меню">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="nav__link" href="catalog.html?category=sofas">Диваны</a></li>
+          <li><a class="nav__link" href="catalog.html?category=armchairs">Кресла</a></li>
+          <li><a class="nav__link" href="catalog.html?category=tables">Столы</a></li>
+          <li><a class="nav__link" href="catalog.html?category=beds">Кровати</a></li>
+          <li><a class="nav__link" href="catalog.html?sale=1">Скидки</a></li>
+        </ul>
+        <div class="nav__foot">
+          <form class="search" role="search" action="catalog.html">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="search__input" type="search" name="q" placeholder="Поиск" aria-label="Поиск товаров">
+          </form>
+          <nav class="lang-switch lang-switch--nav" aria-label="Язык"><a class="lang-switch__link" href="../account.html" hreflang="kk" lang="kk" title="Қазақша">ҚАЗ</a><a class="lang-switch__link" href="account.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">РУС</a><a class="lang-switch__link" href="../en/account.html" hreflang="en" lang="en" title="English">ENG</a></nav>
+          <a class="nav__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <form class="search" role="search" action="catalog.html">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search__input" type="search" name="q" placeholder="Диван, кресло, стол" aria-label="Поиск товаров">
+        </form>
+        <nav class="lang-switch lang-switch--header" aria-label="Язык"><a class="lang-switch__link" href="../account.html" hreflang="kk" lang="kk" title="Қазақша">ҚАЗ</a><a class="lang-switch__link" href="account.html" hreflang="ru" lang="ru" title="Русский" aria-current="true">РУС</a><a class="lang-switch__link" href="../en/account.html" hreflang="en" lang="en" title="English">ENG</a></nav>
+        <a class="header__account icon-button" href="account.html" aria-label="Личный кабинет" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+        </a>
+        <a class="header__cart icon-button" href="cart.html" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="header__count" data-cart-count aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" data-nav-overlay></div>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li class="breadcrumbs__item"><span aria-current="page">Личный кабинет</span></li>
+        </ol>
+      </nav>
+
+      <div class="account">
+        <div class="account__head">
+          <h1 class="account__title">Личный кабинет</h1>
+          <p class="account__hello">Здравствуйте, <span data-hello-name>Айгерім</span></p>
+        </div>
+
+        <nav class="account-nav" aria-label="Разделы кабинета">
+          <ul class="account-nav__list" role="tablist">
+            <li role="presentation"><a class="account-nav__link" href="#orders" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true" data-tab="orders">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h12l-1 11H5zM7.5 6V5a2.5 2.5 0 015 0v1"/></svg>Мои заказы</a></li>
+            <li role="presentation"><a class="account-nav__link" href="#track" role="tab" id="tab-track" aria-controls="panel-track" aria-selected="false" tabindex="-1" data-tab="track">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 5h10v8h-10zM11.5 8h3.5l3 3v2h-6.5z"/><circle cx="5" cy="14.5" r="1.5"/><circle cx="15" cy="14.5" r="1.5"/></svg>Отследить заказ</a></li>
+            <li role="presentation"><a class="account-nav__link" href="#profile" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="false" tabindex="-1" data-tab="profile">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 18c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/></svg>Личные данные</a></li>
+          </ul>
+          <button class="account-nav__logout" type="button" data-logout>Выйти</button>
+        </nav>
+
+        <div>
+          <!-- Мои заказы -->
+          <section class="account__panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" tabindex="-1" data-panel="orders">
+            <h2 class="account__panel-title">Мои заказы</h2>
+            <div class="orders" data-orders>
+              <noscript><p>Чтобы увидеть заказы, включите JavaScript.</p></noscript>
+            </div>
+            <span hidden data-empty-cta>Перейти в каталог</span>
+          </section>
+
+          <!-- Отследить заказ -->
+          <section class="account__panel" id="panel-track" role="tabpanel" aria-labelledby="tab-track" tabindex="-1" data-panel="track" hidden>
+            <h2 class="account__panel-title">Отследить заказ</h2>
+            <form class="track-form" data-track-form novalidate>
+              <p class="track-form__text">Номер заказа есть в SMS и письме. Входить не нужно. Демо: <strong>SHN-104821</strong>, <strong>+7 701 234 56 78</strong></p>
+              <label class="field">
+                <span class="field__label">Номер заказа</span>
+                <input class="field__input" name="number" autocomplete="off" placeholder="SHN-104821">
+                <span class="field__error" role="alert"></span>
+              </label>
+              <label class="field">
+                <span class="field__label">Телефон из заказа</span>
+                <input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7XX XXX XX XX" data-phone>
+                <span class="field__error" role="alert"></span>
+              </label>
+              <button class="button button--dark" type="submit">Найти</button>
+            </form>
+            <div class="track-result" data-track-result aria-live="polite"></div>
+          </section>
+
+          <!-- Личные данные -->
+          <section class="account__panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="-1" data-panel="profile" hidden>
+            <h2 class="account__panel-title">Личные данные</h2>
+            <form class="profile-form" data-profile-form novalidate>
+              <fieldset>
+                <legend class="profile-form__legend">Контакты</legend>
+                <div class="profile-form__grid">
+                  <label class="field profile-form__full">
+                    <span class="field__label">Имя и фамилия</span>
+                    <input class="field__input" name="name" autocomplete="name">
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Телефон</span>
+                    <input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-phone>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">E-mail</span>
+                    <input class="field__input" name="email" type="email" autocomplete="email">
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="profile-form__legend">Адрес доставки</legend>
+                <div class="profile-form__grid">
+                  <label class="field">
+                    <span class="field__label">Город</span>
+                    <select class="field__select" name="city" autocomplete="address-level2">
+                      <option value="almaty">Алматы</option>
+                      <option value="astana">Астана</option>
+                      <option value="other">Другой город</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Улица, дом, квартира</span>
+                    <input class="field__input" name="address" autocomplete="street-address">
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Этаж</span>
+                    <input class="field__input" name="floor" type="number" inputmode="numeric" min="1" max="60">
+                  </label>
+                  <label class="checkbox" style="align-self: end; min-height: 50px; align-items: center;">
+                    <input class="checkbox__input" type="checkbox" name="elevator">
+                    <span>Есть грузовой лифт</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="profile-form__actions">
+                <button class="button button--primary" type="submit">Сохранить</button>
+                <span class="profile-form__saved" data-profile-saved role="status" hidden>
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>Сохранено
+                </span>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top container">
+      <div class="footer__brand">
+        <a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span></a>
+        <p class="footer__about">Мебель из мастерской в Алматы. Берёза, дуб, натуральная кожа и износостойкие ткани. Гарантия 10 лет на каждый предмет.</p>
+      </div>
+      <nav aria-label="Каталог">
+        <h2 class="footer__title">Каталог</h2>
+        <ul class="footer__list">
+          <li><a href="catalog.html?category=sofas">Диваны</a></li>
+          <li><a href="catalog.html?category=armchairs">Кресла</a></li>
+          <li><a href="catalog.html?category=chairs">Стулья</a></li>
+          <li><a href="catalog.html?category=tables">Столы</a></li>
+          <li><a href="catalog.html?category=beds">Кровати</a></li>
+          <li><a href="catalog.html?category=storage">Стеллажи и шкафы</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Покупателям">
+        <h2 class="footer__title">Покупателям</h2>
+        <ul class="footer__list">
+          <li><a href="account.html#orders">Мои заказы</a></li>
+          <li><a href="account.html#track">Отследить заказ</a></li>
+          <li><a href="index.html#benefits">Доставка и сборка</a></li>
+          <li><a href="index.html#benefits">Рассрочка</a></li>
+          <li><a href="index.html#benefits">Гарантия и возврат</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Шоурум</h2>
+        <address class="footer__contacts">
+          <a class="footer__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+          <a href="mailto:hello@example.kz">hello@example.kz</a>
+          <span>Алматы, ул. Толе би, 101</span>
+          <span>Ежедневно 10:00–20:00</span>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>© 2026 Shañyraq. Демо-вёрстка, товары и цены условные.</p>
+      <ul class="footer__pay" aria-label="Способы оплаты">
+        <li class="footer__pay-item">Kaspi</li>
+        <li class="footer__pay-item">Visa</li>
+        <li class="footer__pay-item">Mastercard</li>
+        <li class="footer__pay-item">Рассрочка 0-0-12</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Общие скрипты -->
+  <script src="../assets/js/common/i18n.js" defer></script>
+  <script src="../assets/js/common/products.js" defer></script>
+  <script src="../assets/js/common/cart-store.js" defer></script>
+  <script src="../assets/js/common/phone.js" defer></script>
+  <script src="../assets/js/common/toast.js" defer></script>
+  <script src="../assets/js/common/header.js" defer></script>
+  <script src="../assets/js/common/reveal.js" defer></script>
+  <script src="../assets/js/common/account-store.js" defer></script>
+  <script src="../assets/js/account/timeline.js" defer></script>
+  <script src="../assets/js/account/tabs.js" defer></script>
+  <script src="../assets/js/account/orders.js" defer></script>
+  <script src="../assets/js/account/track.js" defer></script>
+  <script src="../assets/js/account/profile.js" defer></script>
+</body>
+</html>

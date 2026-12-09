@@ -1,0 +1,27 @@
+/* Переключатель языка: --header (в шапке) и --nav (в мобильном меню) */
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+}
+.lang-switch__link {
+  min-width: 34px;
+  padding: 5px 8px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--c-muted);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.lang-switch__link:hover { color: var(--c-ink); }
+.lang-switch__link[aria-current="true"] { background: var(--c-ink); color: #fff; }
+
+.lang-switch--header { margin-inline: var(--sp-2); }
+
+.lang-switch--nav { align-self: flex-start; }
+.lang-switch--nav .lang-switch__link { min-width: 48px; padding: 8px 12px; font-size: var(--fs-sm); }

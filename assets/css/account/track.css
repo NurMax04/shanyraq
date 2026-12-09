@@ -1,0 +1,15 @@
+.track-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--sp-3); align-items: end; padding: var(--sp-5); background: var(--c-felt); }
+.track-form__text { grid-column: 1 / -1; color: var(--c-ink-soft); font-size: var(--fs-sm); }
+.track-form .button { min-height: 50px; }
+
+.track-result { margin-top: var(--sp-5); }
+.track-result__card { display: grid; gap: var(--sp-5); padding: var(--sp-5); background: var(--c-surface); border: 1px solid var(--c-line); animation: track-in 0.35s var(--ease); }
+.track-result__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.track-result__number { font-family: var(--f-display); font-size: var(--fs-lg); }
+.track-result__meta { font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.track-result__error { padding: var(--sp-4); border-left: 3px solid var(--c-sale); background: var(--c-surface); color: var(--c-sale); font-weight: 500; animation: track-in 0.35s var(--ease); }
+@keyframes track-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-width: 760px) {
+  .track-form { grid-template-columns: 1fr; }
+}

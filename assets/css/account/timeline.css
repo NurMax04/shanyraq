@@ -1,0 +1,52 @@
+/* Шкала этапов заказа: Қабылданды → Жасалуда → Жолда → Жеткізілді */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); }
+.timeline__track, .timeline__fill {
+  position: absolute;
+  top: 11px;
+  left: calc(100% / var(--steps, 4) / 2);
+  height: 2px;
+}
+.timeline__track { right: calc(100% / var(--steps, 4) / 2); background: var(--c-line); }
+.timeline__fill {
+  width: calc((100% - 100% / var(--steps, 4)) * var(--p, 0));
+  background: var(--c-accent);
+  transition: width 0.9s var(--ease) 0.15s;
+}
+.timeline__step { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; font-size: var(--fs-sm); padding-inline: 4px; }
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: var(--c-surface);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.timeline__dot svg { width: 12px; height: 12px; color: #fff; opacity: 0; }
+.timeline__label { font-weight: 500; color: var(--c-muted); }
+.timeline__date { font-size: var(--fs-xs); color: var(--c-muted); }
+
+.timeline__step.is-done .timeline__dot { border-color: var(--c-accent); background: var(--c-accent); }
+.timeline__step.is-done .timeline__dot svg { opacity: 1; }
+.timeline__step.is-done .timeline__label { color: var(--c-ink); }
+.timeline__step.is-current .timeline__dot { border-color: var(--c-accent); background: var(--c-surface); box-shadow: 0 0 0 4px var(--c-accent-tint); }
+.timeline__step.is-current .timeline__dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); }
+.timeline__step.is-current .timeline__label { color: var(--c-ink); font-weight: 600; }
+
+.timeline--cancelled .timeline__fill { background: var(--c-muted); }
+.timeline--cancelled .timeline__step.is-done .timeline__dot { border-color: var(--c-muted); background: var(--c-muted); }
+.timeline__step.is-cancelled .timeline__dot { border-color: var(--c-sale); background: var(--c-sale); }
+.timeline__step.is-cancelled .timeline__dot svg { opacity: 1; }
+.timeline__step.is-cancelled .timeline__label { color: var(--c-sale); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .timeline { grid-template-columns: 1fr; gap: var(--sp-3); }
+  .timeline__track, .timeline__fill { top: 12px; left: 11px; width: 2px; height: auto; bottom: 12px; max-width: none; }
+  .timeline__track { right: auto; }
+  .timeline__fill { width: 2px; bottom: auto; height: calc((100% - 24px) * var(--p, 0)); transition: height 0.9s var(--ease) 0.15s; }
+  .timeline__step { grid-template-columns: 24px 1fr; justify-items: start; text-align: left; column-gap: var(--sp-3); row-gap: 0; }
+  .timeline__dot { grid-row: span 2; }
+}

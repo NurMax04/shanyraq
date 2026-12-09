@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="kk" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Курьер кабинеті — Shañyraq</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Производительность -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@400;500&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="assets/css/common/variables.css">
+  <link rel="stylesheet" href="assets/css/common/reset.css">
+  <link rel="stylesheet" href="assets/css/common/base.css">
+  <link rel="stylesheet" href="assets/css/common/button.css">
+  <link rel="stylesheet" href="assets/css/common/header.css">
+  <link rel="stylesheet" href="assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="assets/css/common/footer.css">
+  <link rel="stylesheet" href="assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="assets/css/common/form.css">
+  <link rel="stylesheet" href="assets/css/common/product-card.css">
+  <link rel="stylesheet" href="assets/css/common/toast.css">
+  <link rel="stylesheet" href="assets/css/account/orders.css">
+  <link rel="stylesheet" href="assets/css/courier/courier.css">
+</head>
+<body class="courier-page">
+  <header class="courier-bar">
+    <span class="logo"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span></span>
+    <nav class="lang-switch lang-switch--header" aria-label="Тіл"><a class="lang-switch__link" href="courier.html" hreflang="kk" lang="kk" title="Қазақша" aria-current="true">ҚАЗ</a><a class="lang-switch__link" href="ru/courier.html" hreflang="ru" lang="ru" title="Русский">РУС</a><a class="lang-switch__link" href="en/courier.html" hreflang="en" lang="en" title="English">ENG</a></nav>
+  </header>
+
+  <main class="courier" id="main">
+    <h1 class="courier__title">Менің жеткізулерім</h1>
+
+    <div class="courier__filter" role="group" aria-label="Тізім">
+      <button class="courier__tab" type="button" data-view="active" aria-pressed="true"></button>
+      <button class="courier__tab" type="button" data-view="done" aria-pressed="false"></button>
+    </div>
+
+    <div class="courier__list" data-courier-list></div>
+
+    <p class="courier__demo">
+      Демо: растау кодын клиенттің «Менің тапсырыстарым» бетінен көресіз.
+      <a href="account.html">Клиент кабинеті</a>
+    </p>
+    <button class="button button--ghost button--sm" type="button" data-courier-reset>Демоны қалпына келтіру</button>
+  </main>
+
+  <!-- Общие скрипты -->
+  <script src="assets/js/common/i18n.js" defer></script>
+  <script src="assets/js/common/products.js" defer></script>
+  <script src="assets/js/common/cart-store.js" defer></script>
+  <script src="assets/js/common/phone.js" defer></script>
+  <script src="assets/js/common/toast.js" defer></script>
+  <script src="assets/js/common/header.js" defer></script>
+  <script src="assets/js/common/reveal.js" defer></script>
+  <script src="assets/js/common/account-store.js" defer></script>
+  <script src="assets/js/courier/courier.js" defer></script>
+</body>
+</html>

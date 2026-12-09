@@ -1,0 +1,24 @@
+/* Шаги оформления: настоящая последовательность, поэтому с номерами */
+.steps__list { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
+.steps__item { display: flex; align-items: center; gap: var(--sp-2); color: var(--c-muted); }
+.steps__item + .steps__item::before { content: ''; width: 28px; height: 1px; background: var(--c-line-strong); }
+.steps__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+}
+.steps__item.is-current { color: var(--c-ink); font-weight: 600; }
+.steps__item.is-current .steps__num { border-color: var(--c-accent); background: var(--c-accent); color: #fff; }
+.steps__item.is-done { color: var(--c-ink); }
+.steps__item.is-done .steps__num { border-color: var(--c-ink); background: var(--c-ink); color: #fff; }
+
+@media (max-width: 520px) {
+  .steps__label { display: none; }
+  .steps__item.is-current .steps__label { display: inline; }
+  .steps__item + .steps__item::before { width: 14px; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Shañyraq — жиһаз дүкені",
+  "short_name": "Shañyraq",
+  "lang": "kk",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f6f3",
+  "theme_color": "#2d46b9",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

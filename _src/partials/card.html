@@ -1,0 +1,17 @@
+<article class="product-card" data-reveal data-id="{{c.id}}" data-category="{{c.category}}" data-room="{{c.room}}" data-material="{{c.material}}" data-colors="{{c.colors}}" data-price="{{c.price}}" data-width="{{c.width}}" data-new="{{c.isnew}}" data-sale="{{c.sale}}">
+  <div class="product-card__media">
+    <a class="product-card__image-link" href="{{c.href}}" tabindex="-1" aria-hidden="true">
+      <img class="product-card__img" src="{{c.src}}" srcset="{{c.srcset}}" sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 25vw" width="600" height="600" loading="lazy" decoding="async" alt="{{c.alt}}">
+    </a>
+    {{c.badge}}
+    <button class="product-card__add" type="button" data-add-to-cart="{{c.id}}" aria-label="[[Себетке қосу|В корзину|Add to cart]]: {{c.name}}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+  <h3 class="product-card__title"><a class="product-card__link" href="{{c.href}}">{{c.name}}</a></h3>
+  <p class="product-card__dims"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1.5 8h13M1.5 5.5v5M14.5 5.5v5M4 6l-2.5 2L4 10M12 6l2.5 2L12 10"/></svg><span><span class="visually-hidden">[[Өлшемі, см|Размеры, см|Size, cm]]: </span>{{c.dims}} [[см|см|cm]]</span></p>
+  <div class="product-card__foot">
+    <p class="product-card__price"><span class="product-card__price-now price{{c.nowmod}}">{{c.now}}</span>{{c.old}}</p>
+    <div class="product-card__colors" aria-label="[[Түстері|Цвета|Colours]]">{{c.swatches}}</div>
+  </div>
+</article>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{lang}}" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[Курьер кабинеті|Кабинет курьера|Driver app]] — Shañyraq</title>
+  <meta name="robots" content="noindex, nofollow">
+<!--#include head-common-->
+  <link rel="stylesheet" href="{{A}}assets/css/account/orders.css">
+  <link rel="stylesheet" href="{{A}}assets/css/courier/courier.css">
+</head>
+<body class="courier-page">
+  <header class="courier-bar">
+    <span class="logo"><!--#include logo--></span>
+    {{switch:courier.html:header}}
+  </header>
+
+  <main class="courier" id="main">
+    <h1 class="courier__title">[[Менің жеткізулерім|Мои доставки|My deliveries]]</h1>
+
+    <div class="courier__filter" role="group" aria-label="[[Тізім|Список|List]]">
+      <button class="courier__tab" type="button" data-view="active" aria-pressed="true"></button>
+      <button class="courier__tab" type="button" data-view="done" aria-pressed="false"></button>
+    </div>
+
+    <div class="courier__list" data-courier-list></div>
+
+    <p class="courier__demo">
+      [[Демо: растау кодын клиенттің «Менің тапсырыстарым» бетінен көресіз.|Демо: код подтверждения виден клиенту на странице «Мои заказы».|Demo: the confirmation code is shown to the customer on their “My orders” page.]]
+      <a href="account.html">[[Клиент кабинеті|Кабинет клиента|Customer account]]</a>
+    </p>
+    <button class="button button--ghost button--sm" type="button" data-courier-reset>[[Демоны қалпына келтіру|Сбросить демо|Reset demo]]</button>
+  </main>
+
+<!--#include scripts-common-->
+  <script src="{{A}}assets/js/common/account-store.js" defer></script>
+  <script src="{{A}}assets/js/courier/courier.js" defer></script>
+</body>
+</html>

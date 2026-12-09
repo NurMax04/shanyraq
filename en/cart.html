@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart and checkout — Shañyraq</title>
+  <meta name="description" content="Shañyraq cart: items, assembly, delivery and payment.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.kz/en/cart.html">
+  <link rel="alternate" hreflang="kk" href="https://example.kz/cart.html">
+  <link rel="alternate" hreflang="ru" href="https://example.kz/ru/cart.html">
+  <link rel="alternate" hreflang="en" href="https://example.kz/en/cart.html">
+  <link rel="alternate" hreflang="x-default" href="https://example.kz/cart.html">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Производительность -->
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Unbounded:wght@400;500&amp;display=swap">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Общие стили -->
+  <link rel="stylesheet" href="../assets/css/common/variables.css">
+  <link rel="stylesheet" href="../assets/css/common/reset.css">
+  <link rel="stylesheet" href="../assets/css/common/base.css">
+  <link rel="stylesheet" href="../assets/css/common/button.css">
+  <link rel="stylesheet" href="../assets/css/common/header.css">
+  <link rel="stylesheet" href="../assets/css/common/lang-switch.css">
+  <link rel="stylesheet" href="../assets/css/common/footer.css">
+  <link rel="stylesheet" href="../assets/css/common/breadcrumbs.css">
+  <link rel="stylesheet" href="../assets/css/common/form.css">
+  <link rel="stylesheet" href="../assets/css/common/product-card.css">
+  <link rel="stylesheet" href="../assets/css/common/toast.css">
+  <meta property="og:locale" content="en_US">
+
+  <link rel="stylesheet" href="../assets/css/cart/layout.css">
+  <link rel="stylesheet" href="../assets/css/cart/steps.css">
+  <link rel="stylesheet" href="../assets/css/cart/cart-list.css">
+  <link rel="stylesheet" href="../assets/css/cart/checkout.css">
+  <link rel="stylesheet" href="../assets/css/cart/summary.css">
+  <link rel="stylesheet" href="../assets/css/cart/success.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="topbar">
+    <div class="topbar__inner container">
+      <p class="topbar__text">Free delivery in Almaty and Astana from 300,000&nbsp;₸, assembled on the day</p>
+      <a class="topbar__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+    </div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="header__bar container">
+      <button class="header__burger icon-button" type="button" data-nav-open aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+
+      <a class="header__logo logo" href="index.html" aria-label="Shañyraq — home">
+        <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main menu" data-nav>
+        <div class="nav__head">
+          <span class="logo"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span></span>
+          <button class="icon-button" type="button" data-nav-close aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Catalogue</a></li>
+          <li><a class="nav__link" href="catalog.html?category=sofas">Sofas</a></li>
+          <li><a class="nav__link" href="catalog.html?category=armchairs">Armchairs</a></li>
+          <li><a class="nav__link" href="catalog.html?category=tables">Tables</a></li>
+          <li><a class="nav__link" href="catalog.html?category=beds">Beds</a></li>
+          <li><a class="nav__link" href="catalog.html?sale=1">Sale</a></li>
+        </ul>
+        <div class="nav__foot">
+          <form class="search" role="search" action="catalog.html">
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="search__input" type="search" name="q" placeholder="Search" aria-label="Search products">
+          </form>
+          <nav class="lang-switch lang-switch--nav" aria-label="Language"><a class="lang-switch__link" href="../cart.html" hreflang="kk" lang="kk" title="Қазақша">ҚАЗ</a><a class="lang-switch__link" href="../ru/cart.html" hreflang="ru" lang="ru" title="Русский">РУС</a><a class="lang-switch__link" href="cart.html" hreflang="en" lang="en" title="English" aria-current="true">ENG</a></nav>
+          <a class="nav__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <form class="search" role="search" action="catalog.html">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search__input" type="search" name="q" placeholder="Sofa, armchair, table" aria-label="Search products">
+        </form>
+        <nav class="lang-switch lang-switch--header" aria-label="Language"><a class="lang-switch__link" href="../cart.html" hreflang="kk" lang="kk" title="Қазақша">ҚАЗ</a><a class="lang-switch__link" href="../ru/cart.html" hreflang="ru" lang="ru" title="Русский">РУС</a><a class="lang-switch__link" href="cart.html" hreflang="en" lang="en" title="English" aria-current="true">ENG</a></nav>
+        <a class="header__account icon-button" href="account.html" aria-label="My account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+        </a>
+        <a class="header__cart icon-button" href="cart.html" aria-label="Cart" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span class="header__count" data-cart-count aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" data-nav-overlay></div>
+
+  <main id="main" class="cart-page" data-cart-page>
+    <div class="container">
+      <div class="cart-page__head">
+        <h1 class="cart-page__title">Cart <span class="visually-hidden" data-cart-heading-count></span></h1>
+        <nav class="steps" aria-label="Checkout steps">
+          <ol class="steps__list">
+            <li class="steps__item is-current" data-step-indicator aria-current="step"><span class="steps__num">1</span><span class="steps__label">Cart</span></li>
+            <li class="steps__item" data-step-indicator><span class="steps__num">2</span><span class="steps__label">Delivery and payment</span></li>
+            <li class="steps__item" data-step-indicator><span class="steps__num">3</span><span class="steps__label">Done</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="cart-layout">
+        <div>
+          <!-- Шаг 1: корзина -->
+          <section data-step-panel="cart" aria-labelledby="cart-step-title">
+            <h2 class="visually-hidden" id="cart-step-title" tabindex="-1" data-step-focus>Items in your cart</h2>
+            <div class="cart-empty" data-cart-empty hidden>
+              <svg class="cart-empty__icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 30h40v10H8zM12 30V20a4 4 0 014-4h24a4 4 0 014 4v10M12 40v5M44 40v5"/></svg>
+              <p class="cart-empty__title">Your cart is empty</p>
+              <p class="cart-empty__text">Pick a sofa, armchair or table in the catalogue and it will be saved here.</p>
+              <a class="button button--primary" href="catalog.html">Go to the catalogue</a>
+            </div>
+            <ul class="cart-list" data-cart-list data-cart-filled></ul>
+            <p class="cart-note" data-cart-filled>Your cart is saved on this device. Prices and stock are confirmed at checkout.</p>
+          </section>
+
+          <!-- Шаг 2: оформление -->
+          <section data-step-panel="checkout" aria-labelledby="checkout-title" hidden>
+            <form class="checkout" id="checkout-form" data-checkout-form novalidate>
+              <button class="checkout__back" type="button" data-go-cart><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Back to cart</button>
+              <h2 class="visually-hidden" id="checkout-title" tabindex="-1" data-step-focus>Checkout</h2>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">1/3</span> Contact details</legend>
+                <div class="checkout__grid">
+                  <label class="field checkout__full">
+                    <span class="field__label">Full name</span>
+                    <input class="field__input" name="name" autocomplete="name" required>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Phone</span>
+                    <input class="field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 7XX XXX XX XX" data-phone required>
+                    <span class="field__hint">The driver will call before delivery</span>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">E-mail <span class="field__optional">(optional)</span></span>
+                    <input class="field__input" name="email" type="email" autocomplete="email" placeholder="name@mail.kz">
+                    <span class="field__hint">We'll e-mail your order details</span>
+                    <span class="field__error" role="alert"></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">2/3</span> Delivery</legend>
+                <div class="checkout__options">
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="method" value="courier" checked>
+                    <span class="radio-card__title">Home delivery</span>
+                    <span class="radio-card__text">On your chosen day, in a 2-hour window</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="method" value="pickup">
+                    <span class="radio-card__title">Collect from the showroom</span>
+                    <span class="radio-card__price">Free</span>
+                    <span class="radio-card__text">101 Tole Bi St, Almaty</span>
+                  </label>
+                </div>
+
+                <div class="checkout__address" data-address>
+                  <div class="checkout__grid">
+                    <label class="field">
+                      <span class="field__label">City</span>
+                      <select class="field__select" name="city" autocomplete="address-level2">
+                        <option value="almaty">Almaty</option>
+                        <option value="astana">Astana</option>
+                        <option value="other">Another city (freight carrier)</option>
+                      </select>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Street, building, flat</span>
+                      <input class="field__input" name="address" autocomplete="street-address" placeholder="150 Abai Ave, flat 42">
+                      <span class="field__error" role="alert"></span>
+                    </label>
+                  </div>
+                  <div class="checkout__grid checkout__grid--3">
+                    <label class="checkbox checkout__full">
+                      <input class="checkbox__input" type="checkbox" name="lift" checked>
+                      <span>Carry it up to my floor</span>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Floor</span>
+                      <input class="field__input" name="floor" type="number" inputmode="numeric" min="1" max="60" placeholder="7">
+                    </label>
+                    <label class="checkbox" style="align-self: end; min-height: 50px; align-items: center;">
+                      <input class="checkbox__input" type="checkbox" name="elevator" checked>
+                      <span>Service lift</span>
+                    </label>
+                  </div>
+                  <p class="checkout__lift">Carrying cost: <strong data-lift-price>3&nbsp;000&nbsp;₸</strong>. By lift 3,000 ₸; without one 1,500 ₸ per floor.</p>
+                  <div class="checkout__grid">
+                    <label class="field">
+                      <span class="field__label">Delivery date</span>
+                      <select class="field__select" name="date"></select>
+                    </label>
+                    <label class="field">
+                      <span class="field__label">Time</span>
+                      <select class="field__select" name="time">
+                        <option>10:00–12:00</option>
+                        <option>12:00–14:00</option>
+                        <option>14:00–16:00</option>
+                        <option>16:00–18:00</option>
+                        <option>18:00–20:00</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="field__label">Note for the driver <span class="field__optional">(optional)</span></span>
+                    <textarea class="field__textarea" name="comment" rows="3" placeholder="For example: entry code, entrance"></textarea>
+                  </label>
+                </div>
+                <div class="checkout__pickup" data-pickup hidden>
+                  <strong>Showroom, 101 Tole Bi St</strong>
+                  Daily 10:00–20:00. We'll text you when it's ready and hold it for 7 days. Arrange a van in advance for large pieces.
+                </div>
+              </fieldset>
+
+              <fieldset class="checkout__section">
+                <legend class="checkout__title h3"><span class="checkout__num">3/3</span> Payment</legend>
+                <div class="checkout__options">
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="kaspi" checked>
+                    <span class="radio-card__title">Kaspi.kz</span>
+                    <span class="radio-card__text">An invoice is sent to your phone</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="installment">
+                    <span class="radio-card__title">0-0-12 instalments</span>
+                    <span class="radio-card__text">Via Kaspi, 12 months at no extra cost</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="card">
+                    <span class="radio-card__title">Card online</span>
+                    <span class="radio-card__text">Visa, Mastercard</span>
+                  </label>
+                  <label class="radio-card">
+                    <input class="radio-card__input" type="radio" name="payment" value="cash">
+                    <span class="radio-card__title">On delivery</span>
+                    <span class="radio-card__text">Cash or card</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="checkout__consent">
+                <label class="checkbox">
+                  <input class="checkbox__input" type="checkbox" name="consent">
+                  <span>I agree to the processing of my personal data and the terms of sale</span>
+                </label>
+                <span class="field__error" role="alert"></span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Шаг 3: готово -->
+          <section class="success" data-step-panel="done" aria-labelledby="success-title" hidden>
+            <svg class="success__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M21 33l8 8 15-17"/></svg>
+            <h2 class="success__title" id="success-title" tabindex="-1" data-step-focus>Order received</h2>
+            <p class="success__number">Order number: <strong data-order-number>SHN-000000</strong></p>
+            <p class="success__text">A manager will call within 30 minutes to confirm the delivery slot. You can follow your order in your account.</p>
+            <div class="success__next">
+              <strong>What happens next</strong>
+              <ol>
+                <li>A manager confirms the order</li>
+                <li>The workshop prepares and checks your furniture</li>
+                <li>The driver calls before arriving</li>
+                <li>The fitter assembles it and takes the packaging away</li>
+              </ol>
+            </div>
+            <div class="success__actions">
+              <a class="button button--primary" href="account.html#orders" data-order-link>Track the order</a>
+              <a class="button button--outline" href="catalog.html">Back to the catalogue</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Итоги -->
+        <aside class="cart-layout__aside" data-cart-aside data-cart-filled aria-label="Order summary">
+          <div class="summary" data-summary>
+            <h2 class="summary__title">Your order</h2>
+            <ul class="summary__items" data-summary-items hidden></ul>
+            <dl class="summary__rows">
+              <div class="summary__row" data-sum="goods"><dt>Items (<span data-sum-count>0</span>)</dt><dd class="price">0&nbsp;₸</dd></div>
+              <div class="summary__row summary__row--save" data-sum="save" hidden><dt>Discount</dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="assembly" hidden><dt>Assembly</dt><dd class="price"></dd></div>
+              <div class="summary__row summary__row--discount" data-sum="discount" hidden><dt>Promo code <span data-sum-code></span></dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="delivery"><dt>Delivery</dt><dd class="price"></dd></div>
+              <div class="summary__row" data-sum="lift" hidden><dt>Carrying up</dt><dd class="price"></dd></div>
+            </dl>
+            <div class="summary__total"><span>Total</span><span class="summary__total-value price" data-sum-total>0&nbsp;₸</span></div>
+
+            <div class="summary__free" data-free>
+              <span data-free-text></span>
+              <div class="summary__bar"><div class="summary__bar-fill"></div></div>
+            </div>
+
+            <div data-summary-step="cart">
+              <details class="promo" data-promo>
+                <summary class="promo__summary">I have a promo code</summary>
+                <form class="promo__row" data-promo-form>
+                  <label class="visually-hidden" for="promo-code">Promo code</label>
+                  <input class="field__input" id="promo-code" name="promo" autocomplete="off" placeholder="SHANYRAQ10">
+                  <button class="button button--outline button--sm" type="submit">Apply</button>
+                </form>
+                <p class="promo__hint">Demo code: SHANYRAQ10 for −10%</p>
+              </details>
+              <div class="promo__applied" data-promo-applied hidden>
+                <span data-promo-code></span>
+                <button class="promo__remove" type="button" data-promo-remove>Remove</button>
+              </div>
+              <button class="button button--primary button--block button--lg summary__action" type="button" data-go-checkout>Go to checkout</button>
+            </div>
+
+            <div data-summary-step="checkout" hidden>
+              <button class="button button--primary button--block button--lg summary__action" type="submit" form="checkout-form" data-submit-order>Confirm order</button>
+              <p class="summary__note">Payment is taken only after the order is confirmed</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top container">
+      <div class="footer__brand">
+        <a class="logo" href="index.html"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M11.5 3.8C8.6 11 8.6 21 11.5 28.2M20.5 3.8c2.9 7.2 2.9 17.2 0 24.4M3.8 11.5c7.2-2.9 17.2-2.9 24.4 0M3.8 20.5c7.2 2.9 17.2 2.9 24.4 0"/></svg><span class="logo__word">Shañyraq</span></a>
+        <p class="footer__about">Furniture from our workshop in Almaty. Birch, oak, natural leather and hard-wearing fabrics. A 10-year guarantee on every piece.</p>
+      </div>
+      <nav aria-label="Catalogue">
+        <h2 class="footer__title">Catalogue</h2>
+        <ul class="footer__list">
+          <li><a href="catalog.html?category=sofas">Sofas</a></li>
+          <li><a href="catalog.html?category=armchairs">Armchairs</a></li>
+          <li><a href="catalog.html?category=chairs">Chairs</a></li>
+          <li><a href="catalog.html?category=tables">Tables</a></li>
+          <li><a href="catalog.html?category=beds">Beds</a></li>
+          <li><a href="catalog.html?category=storage">Storage</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Customer care">
+        <h2 class="footer__title">Customer care</h2>
+        <ul class="footer__list">
+          <li><a href="account.html#orders">My orders</a></li>
+          <li><a href="account.html#track">Track an order</a></li>
+          <li><a href="index.html#benefits">Delivery and assembly</a></li>
+          <li><a href="index.html#benefits">Instalments</a></li>
+          <li><a href="index.html#benefits">Guarantee and returns</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Showroom</h2>
+        <address class="footer__contacts">
+          <a class="footer__phone" href="tel:+77270000000">+7 727 000 00 00</a>
+          <a href="mailto:hello@example.kz">hello@example.kz</a>
+          <span>101 Tole Bi St, Almaty</span>
+          <span>Daily 10:00–20:00</span>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <p>© 2026 Shañyraq. Demo layout; products and prices are fictional.</p>
+      <ul class="footer__pay" aria-label="Payment methods">
+        <li class="footer__pay-item">Kaspi</li>
+        <li class="footer__pay-item">Visa</li>
+        <li class="footer__pay-item">Mastercard</li>
+        <li class="footer__pay-item">0-0-12 instalments</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Общие скрипты -->
+  <script src="../assets/js/common/i18n.js" defer></script>
+  <script src="../assets/js/common/products.js" defer></script>
+  <script src="../assets/js/common/cart-store.js" defer></script>
+  <script src="../assets/js/common/phone.js" defer></script>
+  <script src="../assets/js/common/toast.js" defer></script>
+  <script src="../assets/js/common/header.js" defer></script>
+  <script src="../assets/js/common/reveal.js" defer></script>
+  <script src="../assets/js/common/account-store.js" defer></script>
+  <script src="../assets/js/cart/cart-list.js" defer></script>
+  <script src="../assets/js/cart/summary.js" defer></script>
+  <script src="../assets/js/cart/checkout.js" defer></script>
+</body>
+</html>

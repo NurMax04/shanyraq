@@ -1,0 +1,49 @@
+/* Мастерская: фото + «паспорт материалов», как спецификация на чертеже */
+.editorial { background: var(--c-felt); }
+
+.editorial__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.editorial__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.editorial__img { width: 100%; height: 100%; object-fit: cover; }
+.editorial__caption {
+  position: absolute;
+  left: var(--sp-4);
+  bottom: var(--sp-4);
+  padding: 6px 12px;
+  background: var(--c-paper);
+  font-size: var(--fs-xs);
+}
+
+.editorial__title { max-width: 18ch; }
+.editorial__text {
+  margin-top: var(--sp-5);
+  max-width: 56ch;
+  font-size: var(--fs-md);
+  color: var(--c-ink-soft);
+}
+
+.spec {
+  margin-top: var(--sp-6);
+  border-top: 1px solid var(--c-ink);
+}
+.spec__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 2fr;
+  gap: var(--sp-4);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid var(--c-line-strong);
+}
+.spec__term { color: var(--c-muted); }
+.spec__value { font-weight: 500; }
+
+.editorial__actions { margin-top: var(--sp-6); }
+
+@media (max-width: 900px) {
+  .editorial__inner { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .editorial__media { aspect-ratio: 4 / 3; }
+}

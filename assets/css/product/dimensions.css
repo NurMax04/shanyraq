@@ -1,0 +1,48 @@
+/* Размеры: чертёж в стиле синьки + проверка «пройдёт ли в дверь» */
+.dimensions { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-6); align-items: start; }
+
+.drawing {
+  padding: var(--sp-5);
+  background-color: var(--c-surface);
+  background-image:
+    linear-gradient(var(--c-accent-tint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-accent-tint) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--c-line);
+}
+.drawing__svg { width: 100%; height: auto; color: var(--c-accent); font-family: var(--f-body); }
+.drawing__shape { fill: rgba(45, 70, 185, 0.06); stroke: currentColor; stroke-width: 1.5; }
+.drawing__line { stroke: currentColor; stroke-width: 1; fill: none; }
+.drawing__text { fill: var(--c-ink); font-size: 13px; font-weight: 600; }
+.drawing__caption { fill: var(--c-muted); font-size: 12px; }
+
+.dim-table { margin-top: var(--sp-4); }
+.dim-table__row { display: flex; justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-2); border-bottom: 1px solid var(--c-line); }
+.dim-table__term { color: var(--c-muted); }
+.dim-table__value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.fit {
+  padding: var(--sp-5);
+  background: var(--c-felt);
+}
+.fit__title { font-family: var(--f-body); font-size: var(--fs-md); font-weight: 600; }
+.fit__text { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--c-ink-soft); }
+.fit__row { display: flex; gap: var(--sp-2); margin-top: var(--sp-4); }
+.fit__row .field { flex: 1; }
+.fit__result {
+  display: none;
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 3px solid currentColor;
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.fit__result.is-ok { display: block; color: var(--c-success); }
+.fit__result.is-tight { display: block; color: var(--c-warning); }
+.fit__result.is-no { display: block; color: var(--c-sale); }
+
+@media (max-width: 860px) {
+  .dimensions { grid-template-columns: 1fr; }
+  .drawing { padding: var(--sp-3); }
+}
