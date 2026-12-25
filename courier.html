@@ -40,7 +40,12 @@
   </header>
 
   <main class="courier" id="main">
-    <h1 class="courier__title">Менің жеткізулерім</h1>
+    <div class="courier__roles" role="group" aria-label="Рөл">
+      <button class="courier__tab" type="button" data-role="courier" aria-pressed="true"></button>
+      <button class="courier__tab" type="button" data-role="assembler" aria-pressed="false"></button>
+    </div>
+
+    <h1 class="courier__title" data-courier-title>Менің жеткізулерім</h1>
 
     <div class="courier__filter" role="group" aria-label="Тізім">
       <button class="courier__tab" type="button" data-view="active" aria-pressed="true"></button>

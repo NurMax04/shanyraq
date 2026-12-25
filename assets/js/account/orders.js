@@ -39,6 +39,7 @@
       '<dt>' + Shop.t('order.delivery') + '</dt><dd>' + Shop.t('method.' + order.method) + (order.address ? '<br>' + Shop.escape(order.address) : '') + '</dd>' +
       (order.eta && order.status !== 'delivered' && order.status !== 'cancelled' ? '<dt>' + Shop.t('order.eta') + '</dt><dd>' + Shop.account.date(order.eta) + '</dd>' : '') +
       '<dt>' + Shop.t('order.payment') + '</dt><dd>' + Shop.t('pay.' + order.payment) + '</dd>' +
+      (Shop.account.assemblyOf(order) ? '<dt>' + Shop.t('order.assembly') + '</dt><dd>' + Shop.t('assembler.' + Shop.account.assemblyOf(order)) + '</dd>' : '') +
       (order.track ? '<dt>' + Shop.t('order.track') + '</dt><dd><span class="copy">' + order.track +
         ' <button class="copy__button" type="button" data-copy="' + order.track.replace(/\s/g, '') + '">⧉</button></span></dd>' : '') +
       '</dl>';

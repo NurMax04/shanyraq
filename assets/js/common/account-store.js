@@ -10,6 +10,7 @@
   var ORDERS_KEY = 'shanyraq-orders';
   var PROFILE_KEY = 'shanyraq-profile';
   var STATE_KEY = 'shanyraq-status'; // изменения статусов от курьера
+  var ASM_KEY = 'shanyraq-assembly'; // состояние сборки от сборщика
 
   var STEPS = ['accepted', 'production', 'shipping', 'delivered'];
 
@@ -46,7 +47,7 @@
       totals: { goods: 535000, assembly: 15000, delivery: 0, lift: 3000, discount: 0, total: 553000 }
     },
     {
-      number: 'SHN-103977', status: 'delivered', phone: '+7 701 234 56 78',
+      number: 'SHN-103977', status: 'delivered', assembly: 'done', phone: '+7 701 234 56 78',
       customer: 'Айгерім Сейітқызы', floor: '7', elevator: true, time: '14:00–16:00',
       history: { accepted: '2026-10-14T12:10', production: '2026-10-15T09:00', shipping: '2026-10-27T08:15', delivered: '2026-10-29T15:40' },
       track: 'KZ 4470 1172 05',
@@ -78,11 +79,28 @@
 
     orders: function () {
       var state = read(STATE_KEY, {});
+      var asm = read(ASM_KEY, {});
       return read(ORDERS_KEY, []).concat(demoOrders).map(function (o) {
         var s = state[o.number];
-        if (!s) return o;
-        return Object.assign({}, o, { status: s.status, history: Object.assign({}, o.history, s.history) });
+        var out = s ? Object.assign({}, o, { status: s.status, history: Object.assign({}, o.history, s.history) }) : o;
+        if (asm[o.number]) out = Object.assign({}, out, { assembly: asm[o.number] });
+        return out;
       });
+    },
+
+    // Сборка: pending → progress → done. Есть только у заказов с позициями «со сборкой».
+    assemblyItems: function (order) {
+      return order.items.filter(function (i) { return i.assembly; });
+    },
+    assemblyOf: function (order) {
+      if (order.status === 'cancelled' || !Shop.account.assemblyItems(order).length) return null;
+      return order.assembly || 'pending';
+    },
+    // В WooCommerce: мета заказа _assembly_status, меняет роль assembler
+    setAssembly: function (number, value) {
+      var asm = read(ASM_KEY, {});
+      asm[number] = value;
+      write(ASM_KEY, asm);
     },
 
     // Смена статуса курьером. В WooCommerce: $order->update_status()
@@ -96,7 +114,7 @@
     },
 
     resetStatuses: function () {
-      try { localStorage.removeItem(STATE_KEY); } catch (e) { /* ignore */ }
+      try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(ASM_KEY); } catch (e) { /* ignore */ }
     },
 
     // Код, который клиент называет курьеру. Только демо: на сайте код создаёт и проверяет сервер.
@@ -134,6 +152,13 @@
     date: function (iso, withTime) {
       if (!iso) return '';
       var d = new Date(iso);
+      // В части браузеров нет данных казахской локали и месяц выходит как «M12»: считаем сами
+      if (Shop.lang === 'kk') {
+        var months = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+        var text = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+        if (withTime) text += ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        return text;
+      }
       var locale = { kk: 'kk-KZ', ru: 'ru-RU', en: 'en-GB' }[Shop.lang];
       var opts = { day: 'numeric', month: 'long', year: 'numeric' };
       if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
