@@ -102,7 +102,7 @@ add_action('wp_enqueue_scripts', function () {
     $uri = get_template_directory_uri() . '/assets';
     $common = ['variables', 'reset', 'base', 'button', 'header', 'lang-switch', 'footer', 'breadcrumbs', 'form', 'product-card', 'toast'];
     foreach ($common as $f) wp_enqueue_style("shanyraq-$f", "$uri/css/common/$f.css", [], '1.0');
-    wp_enqueue_style('shanyraq-fonts', 'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;500&display=swap', [], null);
+    wp_enqueue_style('shanyraq-fonts', 'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Geologica:wght@400;500&display=swap', [], null);
 
     if (is_front_page()) {
         foreach (['hero', 'categories', 'new-arrivals', 'editorial', 'benefits', 'newsletter'] as $f)
@@ -143,7 +143,7 @@ add_action('wp_enqueue_scripts', function () {
 ## Дизайн
 
 - Цвета: светлый «войлок» `#f6f6f3` / `#e9eae4`, сланцевые чернила `#1e2428`, кобальт `#2d46b9` (акцент и линии чертежей), лиственница `#a8743f`. Все токены — `css/common/variables.css`.
-- Шрифты: **Unbounded** (широкий, заголовки) + **Onest** (текст), оба с казахской кириллицей (ә, ғ, қ, ң, ө, ұ, ү, һ, і).
+- Шрифты: **Geologica** (заголовки) + **Onest** (текст). У обоих есть все казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і) и знак ₸. Unbounded не подошёл: в нём нет Ә Ғ Қ Ң Ө Ұ Ү Һ, браузер подставлял другой шрифт. Новый шрифт всегда проверяйте на этих буквах до подключения.
 - Логотип — шаңырақ (венец юрты) в SVG, он же favicon.
 
 ## Фото
